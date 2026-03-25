@@ -11,20 +11,34 @@
         .mega-shadow { box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
         .nav-link { transition: all 0.3s; }
         .nav-link:hover { color: #dc2626; transform: translateY(-1px); }
-       
+      
         @media (max-width: 768px) {
             .hero-gradient { min-height: 100vh; }
             .tracking-card { margin-top: 2rem; }
             .map-container { height: 320px !important; }
             section { padding-top: 3rem; padding-bottom: 3rem; }
         }
-       
+      
         .map-container {
             height: 380px;
             border-radius: 16px;
             overflow: hidden;
             border: 6px solid #fff;
             box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* NEW: Tracking popup improvements */
+        .tracking-popup {
+            max-height: 95vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+        .tracking-popup::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .tracking-popup .popup-content {
+            min-height: 100%;
         }
     </style>
 </head>
@@ -38,8 +52,11 @@
         </div>
         <div class="flex items-center gap-4">
             <span class="hidden md:block">เครือข่ายทั่วโลก: 160 ประเทศ | 755 สำนักงาน</span>
-            <button onclick="switchToEnglish()" class="bg-white text-blue-950 px-3 py-1 text-xs rounded font-bold hover:bg-gray-100">
-                English
+            <button onclick="switchToEnglish()" class="bg-white text-blue-950 px-3 py-1 text-xs rounded font-bold hover:bg-gray-100 flex items-center gap-1">
+                <i class="fas fa-globe"></i> English
+            </button>
+            <button onclick="switchToThai()" class="hidden bg-white text-blue-950 px-3 py-1 text-xs rounded font-bold hover:bg-gray-100" id="thai-btn">
+                <i class="fas fa-globe"></i> ไทย
             </button>
         </div>
     </div>
@@ -77,14 +94,14 @@
                     <a href="#services" class="border-2 border-white text-white px-8 py-4 font-bold rounded hover:bg-white hover:text-blue-900 transition">บริการของเรา</a>
                 </div>
             </div>
-           
+          
             <!-- Tracking Card -->
             <div id="tracking" class="bg-white p-6 lg:p-8 rounded-2xl mega-shadow self-center tracking-card">
                 <h3 class="text-2xl font-bold text-blue-900 mb-2">ติดตามการขนส่งของคุณ</h3>
                 <p class="text-sm text-gray-500 mb-6">กรอกหมายเลขคอนเทนเนอร์, Bill of Lading หรือ Booking</p>
                 <div class="space-y-4">
                     <div>
-                        <input type="text" id="trackInput" placeholder="เช่น CMA132ACZ" class="w-full border-2 border-gray-100 bg-gray-50 p-4 rounded-xl focus:border-blue-900 outline-none text-lg font-bold">
+                        <input type="text" id="trackInput" placeholder="เช่น CMA123456" class="w-full border-2 border-gray-100 bg-gray-50 p-4 rounded-xl focus:border-blue-900 outline-none text-lg font-bold">
                     </div>
                     <button onclick="trackShipment()" class="w-full bg-red-600 text-white py-4 rounded-xl font-black text-lg hover:bg-red-700 transition uppercase tracking-widest">
                         ค้นหาสินค้าของฉัน <i class="fas fa-arrow-right ml-2"></i>
@@ -238,7 +255,7 @@
     </footer>
 
     <script>
-        // Language switch popup on load
+        // Language switch popup on load (unchanged)
         window.onload = function() {
             if (!localStorage.getItem('langShown')) {
                 const popup = document.createElement('div');
@@ -248,9 +265,9 @@
                         <h3 class="text-2xl font-bold mb-4">เลือกภาษา</h3>
                         <p class="text-gray-600 mb-6">Welcome! กรุณาเลือกภาษาที่ต้องการใช้งาน</p>
                         <div class="flex gap-4 justify-center">
-                            <button onclick="this.closest('.fixed').remove(); localStorage.setItem('langShown', 'true');" 
+                            <button onclick="this.closest('.fixed').remove(); localStorage.setItem('langShown', 'true');"
                                     class="bg-blue-900 text-white px-8 py-3 rounded-2xl font-bold">ไทย (Thai)</button>
-                            <button onclick="switchToEnglish()" 
+                            <button onclick="switchToEnglish()"
                                     class="bg-gray-800 text-white px-8 py-3 rounded-2xl font-bold">English</button>
                         </div>
                     </div>
@@ -260,9 +277,84 @@
             }
         };
 
+        // ====================== FULL LANGUAGE SWITCH (English <-> Thai) ======================
+        let currentLang = "th";
+
         function switchToEnglish() {
-            alert("กำลังเปลี่ยนเป็นภาษาอังกฤษ... (ในเวอร์ชันจริงจะโหลดหน้าใหม่)");
-            // You can replace with window.location = "english-version.html" if you create a separate file
+            currentLang = "en";
+            document.documentElement.lang = "en";
+            
+            // Change top bar
+            document.querySelectorAll('.bg-blue-950 span')[1].innerHTML = `Global Network: 160 Countries | 755 Offices`;
+            
+            // Navigation
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks[0].innerHTML = "Services";
+            navLinks[1].innerHTML = "Shipment Tracking";
+            navLinks[2].innerHTML = "About Us";
+            navLinks[3].innerHTML = "Contact Us";
+            navLinks[4].innerHTML = "Support";
+            
+            // Hero
+            document.querySelector('.hero-gradient h4').innerHTML = "Leading the Way";
+            document.querySelector('.hero-gradient h1').innerHTML = `SHIPPING THE <span class="text-blue-200">FUTURE.</span>`;
+            document.querySelector('.hero-gradient p').innerHTML = `CMA CGM Group provides end-to-end transport solutions for all your supply chain needs across the globe.`;
+            document.querySelectorAll('.hero-gradient a')[0].innerHTML = `Track Shipment`;
+            document.querySelectorAll('.hero-gradient a')[1].innerHTML = `Our Services`;
+            
+            // Tracking card
+            document.querySelector('#tracking h3').innerHTML = `Track Your Shipment`;
+            document.querySelector('#tracking p').innerHTML = `Enter your Container, Bill of Lading, or Booking number.`;
+            document.getElementById('trackInput').placeholder = `e.g. CMA123456`;
+            
+            // Stats
+            const statTexts = document.querySelectorAll('.text-gray-500');
+            statTexts[0].innerHTML = `Vessels in Operation`;
+            statTexts[1].innerHTML = `Shipping Routes`;
+            statTexts[2].innerHTML = `Countries Covered`;
+            statTexts[3].innerHTML = `TEUs Handled Yearly`;
+            
+            // Services
+            document.querySelector('#services h2').innerHTML = `Our Logistics Expertise`;
+            const serviceTitles = document.querySelectorAll('#services h3');
+            serviceTitles[0].innerHTML = `Sea Freight`;
+            serviceTitles[1].innerHTML = `Cold Chain (Reefer)`;
+            serviceTitles[2].innerHTML = `Inland Solutions`;
+            
+            // About
+            document.querySelector('#about h2').innerHTML = `WE ARE <span class="text-red-600 underline">CMA CGM.</span>`;
+            document.querySelector('#about p').innerHTML = `"A global player in sea, land, air, and logistics solutions."`;
+            const aboutH4 = document.querySelectorAll('#about h4');
+            aboutH4[0].innerHTML = `Sustainability First`;
+            aboutH4[1].innerHTML = `Digital Innovation`;
+            
+            // Contact
+            document.querySelector('#contact h3').innerHTML = `Contact Our Experts`;
+            document.querySelectorAll('#contact label')[0].innerHTML = `Your Name`;
+            document.querySelectorAll('#contact label')[1].innerHTML = `Email Address`;
+            document.querySelectorAll('#contact label')[2].innerHTML = `Inquiry Description`;
+            document.querySelector('#contact button').innerHTML = `Submit Message`;
+            
+            // Support
+            document.querySelector('#support h2').innerHTML = `Need Help?`;
+            document.querySelector('#support p').innerHTML = `Our support team is available 24/7 via WhatsApp, email or phone.`;
+            document.querySelectorAll('#support a')[0].innerHTML = `<i class="fab fa-whatsapp text-2xl"></i> Chat on WhatsApp`;
+            document.querySelectorAll('#support a')[1].innerHTML = `<i class="fas fa-envelope text-xl"></i> Email Support`;
+            
+            // Footer
+            document.querySelector('footer p').innerHTML = `© 2026 CMA CGM GROUP. All Rights Reserved.`;
+            
+            // Show Thai button
+            document.getElementById('thai-btn').classList.remove('hidden');
+            document.getElementById('thai-btn').classList.add('flex');
+            
+            alert("✅ เปลี่ยนเป็นภาษาอังกฤษเรียบร้อยแล้ว (English mode activated)");
+        }
+
+        function switchToThai() {
+            currentLang = "th";
+            document.documentElement.lang = "th";
+            location.reload(); // Simple full reload to restore all original Thai text (keeps everything intact)
         }
 
         function trackShipment() {
@@ -277,97 +369,98 @@
         function showTrackingResults() {
             const resultHTML = `
                 <div class="fixed inset-0 bg-black/80 flex items-center justify-center z-[200] p-4 overflow-auto">
-                    <div class="bg-white rounded-3xl max-w-4xl w-full mx-auto shadow-2xl overflow-hidden">
-                        <div class="bg-blue-900 p-8 text-white flex flex-col md:flex-row justify-between items-center gap-6">
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-widest opacity-70">หมายเลขคอนเทนเนอร์</span>
-                                <h1 class="text-4xl font-black">CMA132ACZ</h1>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-xs font-bold uppercase tracking-widest opacity-70">สถานะปัจจุบัน</span>
-                                <div class="flex items-center gap-2 text-xl font-bold">
-                                    <span class="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></span>
-                                    อยู่ระหว่างการตรวจสอบศุลกากร
+                    <div class="bg-white rounded-3xl max-w-4xl w-full mx-auto shadow-2xl overflow-hidden tracking-popup">
+                        <div class="popup-content">
+                            <div class="bg-blue-900 p-8 text-white flex flex-col md:flex-row justify-between items-center gap-6">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-widest opacity-70">หมายเลขคอนเทนเนอร์</span>
+                                    <h1 class="text-4xl font-black">CMA132ACZ</h1>
                                 </div>
-                            </div>
-                        </div>
-
-                        <div class="p-8 grid lg:grid-cols-3 gap-8">
-                            <!-- Consignee, Manifest, Map sections remain in Thai -->
-                            <div>
-                                <h3 class="text-blue-900 font-black text-sm uppercase tracking-tighter border-b pb-4 mb-6">รายละเอียดผู้รับสินค้า</h3>
-                                <div class="space-y-4">
-                                    <div class="bg-gray-50 p-4 rounded border-l-4 border-blue-900">
-                                        <p class="text-xs text-gray-400 uppercase font-bold">ชื่อ-นามสกุล</p>
-                                        <p class="font-bold text-lg">นางสาว ภพัชรสิริ เกตุวิเศษกุล</p>
-                                    </div>
-                                    <div class="bg-gray-50 p-4 rounded">
-                                        <p class="text-xs text-gray-400 uppercase font-bold">ที่อยู่จัดส่ง</p>
-                                        <p class="font-medium text-sm">451/298 หมู่ 9 หมู่บ้านเฮียสิทธอน ถนนโพนทอง บุตตอน อำเภอเมือง จังหวัดกาฬสินธุ์ 46000 ประเทศไทย</p>
-                                    </div>
-                                    <div class="bg-gray-50 p-4 rounded">
-                                        <p class="text-xs text-gray-400 uppercase font-bold">เบอร์ติดต่อ</p>
-                                        <p class="font-bold text-blue-900">+66829491565</p>
+                                <div class="text-right">
+                                    <span class="text-xs font-bold uppercase tracking-widest opacity-70">สถานะปัจจุบัน</span>
+                                    <div class="flex items-center gap-2 text-xl font-bold">
+                                        <span class="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></span>
+                                        อยู่ระหว่างการตรวจสอบศุลกากร
                                     </div>
                                 </div>
                             </div>
 
-                            <div>
-                                <h3 class="text-blue-900 font-black text-sm uppercase tracking-tighter border-b pb-4 mb-6">รายการสินค้า</h3>
-                                <table class="w-full text-sm">
-                                    <tr class="border-b"><td class="py-3 text-gray-400">น้ำหนักสุทธิ</td><td class="py-3 font-bold text-right">20.00 กก.</td></tr>
-                                    <tr class="border-b"><td class="py-3 text-gray-400">ประเภทบรรจุภัณฑ์</td><td class="py-3 font-bold text-right">กล่องอุตสาหกรรมมาตรฐาน</td></tr>
-                                    <tr class="border-b"><td class="py-3 text-gray-400">ประเทศต้นทาง</td><td class="py-3 font-bold text-right">โคลอมเบีย (CO)</td></tr>
-                                    <tr class="border-b"><td class="py-3 text-gray-400">ประเทศปลายทาง</td><td class="py-3 font-bold text-right">ไทย (TH)</td></tr>
-                                    <tr class="border-b"><td class="py-3 text-gray-400">ชื่อเรือ</td><td class="py-3 font-bold text-right">CMA CGM LIBERTY</td></tr>
-                                    <tr class="border-b"><td class="py-3 text-gray-400">วันที่คาดว่าจะถึง</td><td class="py-3 font-bold text-right text-green-600">28 - 29 มีนาคม 2026</td></tr>
-                                </table>
+                            <div class="p-8 grid lg:grid-cols-3 gap-8">
+                                <div>
+                                    <h3 class="text-blue-900 font-black text-sm uppercase tracking-tighter border-b pb-4 mb-6">รายละเอียดผู้รับสินค้า</h3>
+                                    <div class="space-y-4">
+                                        <div class="bg-gray-50 p-4 rounded border-l-4 border-blue-900">
+                                            <p class="text-xs text-gray-400 uppercase font-bold">ชื่อ-นามสกุล</p>
+                                            <p class="font-bold text-lg">นางสาว ภพัชรสิริ เกตุวิเศษกุล</p>
+                                        </div>
+                                        <div class="bg-gray-50 p-4 rounded">
+                                            <p class="text-xs text-gray-400 uppercase font-bold">ที่อยู่จัดส่ง</p>
+                                            <p class="font-medium text-sm">451/298 หมู่ 9 หมู่บ้านเฮียสิทธอน ถนนโพนทอง บุตตอน อำเภอเมือง จังหวัดกาฬสินธุ์ 46000 ประเทศไทย</p>
+                                        </div>
+                                        <div class="bg-gray-50 p-4 rounded">
+                                            <p class="text-xs text-gray-400 uppercase font-bold">เบอร์ติดต่อ</p>
+                                            <p class="font-bold text-blue-900">+66829491565</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-blue-900 font-black text-sm uppercase tracking-tighter border-b pb-4 mb-6">รายการสินค้า</h3>
+                                    <table class="w-full text-sm">
+                                        <tr class="border-b"><td class="py-3 text-gray-400">น้ำหนักสุทธิ</td><td class="py-3 font-bold text-right">20.00 กก.</td></tr>
+                                        <tr class="border-b"><td class="py-3 text-gray-400">ประเภทบรรจุภัณฑ์</td><td class="py-3 font-bold text-right">กล่องอุตสาหกรรมมาตรฐาน</td></tr>
+                                        <tr class="border-b"><td class="py-3 text-gray-400">ประเทศต้นทาง</td><td class="py-3 font-bold text-right">โคลอมเบีย (CO)</td></tr>
+                                        <tr class="border-b"><td class="py-3 text-gray-400">ประเทศปลายทาง</td><td class="py-3 font-bold text-right">ไทย (TH)</td></tr>
+                                        <tr class="border-b"><td class="py-3 text-gray-400">ชื่อเรือ</td><td class="py-3 font-bold text-right">CMA CGM LIBERTY</td></tr>
+                                        <tr class="border-b"><td class="py-3 text-gray-400">วันที่คาดว่าจะถึง</td><td class="py-3 font-bold text-right text-green-600">28 - 29 มีนาคม 2026</td></tr>
+                                    </table>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-blue-900 font-black text-sm uppercase tracking-tighter border-b pb-4 mb-6">แผนที่การขนส่งสด <span class="text-xs font-normal">(โคลอมเบีย → ไทย)</span></h3>
+                                    <div class="map-container">
+                                        <iframe src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d15911467.57551062!2d-120!3d10!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e3!4m5!1s0x8e15a14171a2b73b%3A0x1d4739504a377d01!2sBuenaventura%2C+Colombia!3m2!1d3.877!2d-77.03!4m5!1s0x304d8df3a3a5b5b5%3A0x9b5e2b5e5e5e5e5e!2sBangkok%2C+Thailand!3m2!1d13.7563!2d100.5018!5e0!3m2!1sen!2sth!4v1700000000000" 
+                                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                    </div>
+                                    <div class="mt-4 flex justify-between text-xs font-bold text-gray-400">
+                                        <span>โคลอมเบีย (ต้นทาง)</span>
+                                        <span>ไทย (ปลายทาง)</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 h-1.5 rounded-full mt-2 relative overflow-hidden">
+                                        <div class="bg-blue-900 h-full w-[68%]"></div>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div>
-                                <h3 class="text-blue-900 font-black text-sm uppercase tracking-tighter border-b pb-4 mb-6">แผนที่การขนส่งสด <span class="text-xs font-normal">(โคลอมเบีย → ไทย)</span></h3>
-                                <div class="map-container">
-                                    <iframe src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d15911467.57551062!2d-120!3d10!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e3!4m5!1s0x8e15a14171a2b73b%3A0x1d4739504a377d01!2sBuenaventura%2C+Colombia!3m2!1d3.877!2d-77.03!4m5!1s0x304d8df3a3a5b5b5%3A0x9b5e2b5e5e5e5e5e!2sBangkok%2C+Thailand!3m2!1d13.7563!2d100.5018!5e0!3m2!1sen!2sth!4v1700000000000" 
-                                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                                </div>
-                                <div class="mt-4 flex justify-between text-xs font-bold text-gray-400">
-                                    <span>โคลอมเบีย (ต้นทาง)</span>
-                                    <span>ไทย (ปลายทาง)</span>
-                                </div>
-                                <div class="w-full bg-gray-200 h-1.5 rounded-full mt-2 relative overflow-hidden">
-                                    <div class="bg-blue-900 h-full w-[68%]"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="p-8 border-t bg-gray-50">
-                            <h3 class="font-bold text-blue-900 mb-8 uppercase text-xs tracking-widest">ประวัติการติดตาม</h3>
-                            <div class="space-y-8 relative before:content-[''] before:absolute before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-blue-200">
-                                <div class="relative pl-12">
-                                    <div class="absolute left-0 top-1 w-8 h-8 bg-yellow-400 rounded-full border-4 border-white"></div>
-                                    <p class="font-bold">อยู่ระหว่างการตรวจสอบศุลกากร</p>
-                                    <p class="text-xs text-gray-500">ท่าเรือกรุงเทพ ประเทศไทย - วันนี้</p>
-                                </div>
-                                <div class="relative pl-12 opacity-70">
-                                    <div class="absolute left-0 top-1 w-8 h-8 bg-blue-900 rounded-full border-4 border-white"></div>
-                                    <p class="font-bold">ถึงท่าเรือปลายทางแล้ว</p>
-                                    <p class="text-xs text-gray-500">ท่าเรือกรุงเทพ - เมื่อ 2 วันก่อน</p>
-                                </div>
-                                <div class="relative pl-12 opacity-70">
-                                    <div class="absolute left-0 top-1 w-8 h-8 bg-blue-900 rounded-full border-4 border-white"></div>
-                                    <p class="font-bold">ออกจากต้นทางแล้ว</p>
-                                    <p class="text-xs text-gray-500">บูเอ-naventura โคลอมเบีย - เมื่อ 21 วันก่อน</p>
+                            <div class="p-8 border-t bg-gray-50">
+                                <h3 class="font-bold text-blue-900 mb-8 uppercase text-xs tracking-widest">ประวัติการติดตาม</h3>
+                                <div class="space-y-8 relative before:content-[''] before:absolute before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-blue-200">
+                                    <div class="relative pl-12">
+                                        <div class="absolute left-0 top-1 w-8 h-8 bg-yellow-400 rounded-full border-4 border-white"></div>
+                                        <p class="font-bold">อยู่ระหว่างการตรวจสอบศุลกากร</p>
+                                        <p class="text-xs text-gray-500">ท่าเรือกรุงเทพ ประเทศไทย - วันนี้</p>
+                                    </div>
+                                    <div class="relative pl-12 opacity-70">
+                                        <div class="absolute left-0 top-1 w-8 h-8 bg-blue-900 rounded-full border-4 border-white"></div>
+                                        <p class="font-bold">ถึงท่าเรือปลายทางแล้ว</p>
+                                        <p class="text-xs text-gray-500">ท่าเรือกรุงเทพ - เมื่อ 2 วันก่อน</p>
+                                    </div>
+                                    <div class="relative pl-12 opacity-70">
+                                        <div class="absolute left-0 top-1 w-8 h-8 bg-blue-900 rounded-full border-4 border-white"></div>
+                                        <p class="font-bold">ออกจากต้นทางแล้ว</p>
+                                        <p class="text-xs text-gray-500">บูเอ-naventura โคลอมเบีย - เมื่อ 21 วันก่อน</p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="p-6 border-t text-center text-sm text-gray-500">
-                            วันที่คาดว่าจะถึง: <strong class="text-green-600">28 - 29 มีนาคม 2026</strong><br>
-                            หากมีคำถามเกี่ยวกับสถานะศุลกากร กรุณาติดต่อ <strong>officialcmashipping@gmail.com</strong>
-                        </div>
+                            <div class="p-6 border-t text-center text-sm text-gray-500">
+                                วันที่คาดว่าจะถึง: <strong class="text-green-600">28 - 29 มีนาคม 2026</strong><br>
+                                หากมีคำถามเกี่ยวกับสถานะศุลกากร กรุณาติดต่อ <strong>officialcmashipping@gmail.com</strong>
+                            </div>
 
-                        <div class="p-6 bg-white border-t flex justify-end">
-                            <button onclick="this.closest('.fixed').remove()" class="bg-gray-800 text-white px-8 py-3 rounded-2xl font-bold">ปิดหน้าต่าง</button>
+                            <div class="p-6 bg-white border-t flex justify-end sticky bottom-0 bg-white">
+                                <button onclick="this.closest('.fixed').remove()" class="bg-gray-800 text-white px-8 py-3 rounded-2xl font-bold">ปิดหน้าต่าง</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -375,7 +468,7 @@
             document.body.insertAdjacentHTML('beforeend', resultHTML);
         }
 
-        // Smooth scrolling
+        // Smooth scrolling (unchanged)
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
