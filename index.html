@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMA CGM | Global Marine & Logistics Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero-gradient { background: linear-gradient(rgba(0, 48, 135, 0.8), rgba(0, 48, 135, 0.4)), url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?q=80&w=2000'); background-size: cover; background-position: center; }
+        .mega-shadow { box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .nav-link { transition: all 0.3s; }
+        .nav-link:hover { color: #dc2626; transform: translateY(-1px); }
+        
+        /* Better mobile experience */
+        @media (max-width: 768px) {
+            .hero-gradient { min-height: 100vh; }
+            .tracking-card { margin-top: 2rem; }
+            .map-container { height: 320px !important; } /* Bigger map on phone */
+            section { padding-top: 3rem; padding-bottom: 3rem; }
+        }
+        
+        .map-container {
+            height: 380px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 6px solid #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 scroll-smooth">
+
+    <!-- Top Bar -->
+    <div class="bg-blue-950 text-white text-xs py-2 px-4 flex justify-between items-center border-b border-blue-800">
+        <div class="flex gap-4 flex-wrap">
+            <span><i class="fas fa-phone mr-1"></i> +52 1 442 675 9318</span>
+            <span><i class="fas fa-envelope mr-1"></i> officialcmashipping@gmail.com</span>
+        </div>
+        <div class="hidden md:block">Global Network: 160 Countries | 755 Offices</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white sticky top-0 z-[100] border-b shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-10">
+                <img src="https://www.cma-cgm.com/Images-pxp/v3-1/logo/CMACGM-h57.svg" alt="CMA CGM" class="h-10">
+                <div class="hidden lg:flex space-x-8 text-sm font-bold uppercase tracking-wider text-blue-900">
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#tracking" class="nav-link">Shipment Tracking</a>
+                    <a href="#about" class="nav-link">About Us</a>
+                    <a href="#contact" class="nav-link">Contact Us</a>
+                    <a href="#support" class="nav-link">Support</a>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <a href="https://wa.me/5214426759318" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded font-bold text-sm flex items-center">
+                    <i class="fab fa-whatsapp mr-2 text-lg"></i> WHATSAPP
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero + Tracking -->
+    <section class="hero-gradient min-h-screen flex items-center relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-10 py-12">
+            <div class="text-white pt-12 lg:pt-0">
+                <h4 class="bg-red-600 inline-block px-3 py-1 text-xs font-black uppercase mb-4">Leading the Way</h4>
+                <h1 class="text-5xl lg:text-6xl font-black leading-tight mb-6">SHIPPING THE <br><span class="text-blue-200">FUTURE.</span></h1>
+                <p class="text-xl opacity-90 mb-8 max-w-lg">CMA CGM Group provides end-to-end transport solutions for all your supply chain needs across the globe.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#tracking" class="bg-white text-blue-900 px-8 py-4 font-bold rounded shadow-lg hover:bg-gray-100 transition">Track Shipment</a>
+                    <a href="#services" class="border-2 border-white text-white px-8 py-4 font-bold rounded hover:bg-white hover:text-blue-900 transition">Our Services</a>
+                </div>
+            </div>
+           
+            <!-- Tracking Card -->
+            <div id="tracking" class="bg-white p-6 lg:p-8 rounded-2xl mega-shadow self-center tracking-card">
+                <h3 class="text-2xl font-bold text-blue-900 mb-2">Track Your Shipment</h3>
+                <p class="text-sm text-gray-500 mb-6">Enter your Container, Bill of Lading, or Booking number.</p>
+                <div class="space-y-4">
+                    <div>
+                        <input type="text" id="trackInput" placeholder="e.g. CMA132ACZ" class="w-full border-2 border-gray-100 bg-gray-50 p-4 rounded-xl focus:border-blue-900 outline-none text-lg font-bold">
+                    </div>
+                    <button onclick="trackShipment()" class="w-full bg-red-600 text-white py-4 rounded-xl font-black text-lg hover:bg-red-700 transition uppercase tracking-widest">
+                        Find My Cargo <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <p class="text-[10px] text-gray-400 text-center uppercase">Secure end-to-end encrypted tracking portal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="bg-white py-12 border-b">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="text-4xl font-black text-blue-900">593</div>
+                <div class="text-sm text-gray-500 uppercase font-bold">Vessels in Operation</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-black text-blue-900">257</div>
+                <div class="text-sm text-gray-500 uppercase font-bold">Shipping Routes</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-black text-blue-900">160+</div>
+                <div class="text-sm text-gray-500 uppercase font-bold">Countries Covered</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-black text-blue-900">22M</div>
+                <div class="text-sm text-gray-500 uppercase font-bold">TEUs Handled Yearly</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-black text-blue-900 mb-4 uppercase">Our Logistics Expertise</h2>
+            <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="group cursor-pointer">
+                <div class="overflow-hidden rounded-xl mb-4">
+                    <img src="https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?q=80&w=800" class="group-hover:scale-110 transition duration-500 w-full">
+                </div>
+                <h3 class="text-xl font-bold text-blue-900">Sea Freight</h3>
+                <p class="text-gray-600 mt-2">World-class container shipping with guaranteed space and specialized equipment.</p>
+            </div>
+            <div class="group cursor-pointer">
+                <div class="overflow-hidden rounded-xl mb-4">
+                    <img src="https://images.unsplash.com/photo-1566761131807-ca90c99d04b7?q=80&w=800" class="group-hover:scale-110 transition duration-500 w-full">
+                </div>
+                <h3 class="text-xl font-bold text-blue-900">Cold Chain (Reefer)</h3>
+                <p class="text-gray-600 mt-2">Specialized climate-controlled transport for sensitive and perishable goods.</p>
+            </div>
+            <div class="group cursor-pointer">
+                <div class="overflow-hidden rounded-xl mb-4">
+                    <img src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?q=80&w=800" class="group-hover:scale-110 transition duration-500 w-full">
+                </div>
+                <h3 class="text-xl font-bold text-blue-900">Inland Solutions</h3>
+                <p class="text-gray-600 mt-2">Integrating rail, barge, and truck solutions for door-to-door delivery excellence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="bg-slate-900 py-24 text-white">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?q=80&w=1200" class="rounded-3xl shadow-2xl w-full">
+            <div>
+                <h2 class="text-5xl font-black mb-6 italic">WE ARE <span class="text-red-600 underline">CMA CGM.</span></h2>
+                <p class="text-lg opacity-80 mb-6 italic">"A global player in sea, land, air, and logistics solutions."</p>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="bg-red-600 w-12 h-12 rounded flex items-center justify-center shrink-0"><i class="fas fa-leaf"></i></div>
+                        <div>
+                            <h4 class="font-bold">Sustainability First</h4>
+                            <p class="text-sm opacity-60">Committed to Net Zero Carbon by 2050 through innovative biofuels.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="bg-blue-600 w-12 h-12 rounded flex items-center justify-center shrink-0"><i class="fas fa-microchip"></i></div>
+                        <div>
+                            <h4 class="font-bold">Digital Innovation</h4>
+                            <p class="text-sm opacity-60">Real-time IoT container tracking and automated smart-gateways.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+            <div class="md:w-1/3 bg-blue-900 p-12 text-white">
+                <h3 class="text-3xl font-bold mb-8">Contact Our Experts</h3>
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4">
+                        <i class="fas fa-envelope text-red-500 text-xl"></i>
+                        <span>officialcmashipping@gmail.com</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <i class="fab fa-whatsapp text-green-500 text-2xl"></i>
+                        <span>+52 1 442 675 9318</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <i class="fas fa-map-marker-alt text-blue-400 text-xl"></i>
+                        <span>Global Hub, Mexico City</span>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-2/3 p-12">
+                <form class="grid grid-cols-2 gap-6">
+                    <div class="col-span-2 md:col-span-1">
+                        <label class="text-xs font-bold text-gray-400 uppercase">Your Name</label>
+                        <input type="text" class="w-full border-b-2 py-2 outline-none focus:border-blue-900">
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <label class="text-xs font-bold text-gray-400 uppercase">Email Address</label>
+                        <input type="email" class="w-full border-b-2 py-2 outline-none focus:border-blue-900">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="text-xs font-bold text-gray-400 uppercase">Inquiry Description</label>
+                        <textarea rows="4" class="w-full border-b-2 py-2 outline-none focus:border-blue-900 resize-none"></textarea>
+                    </div>
+                    <button type="button" onclick="alert('Message sent! (Demo)')" class="bg-blue-900 text-white px-8 py-3 rounded font-bold uppercase tracking-widest self-start">Submit Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="py-24 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-black text-blue-900 mb-4">Need Help?</h2>
+            <p class="text-gray-600 max-w-md mx-auto mb-8">Our support team is available 24/7 via WhatsApp, email or phone.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/5214426759318" target="_blank" class="bg-green-600 text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-3">
+                    <i class="fab fa-whatsapp text-2xl"></i> Chat on WhatsApp
+                </a>
+                <a href="mailto:officialcmashipping@gmail.com" class="bg-blue-900 text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-3">
+                    <i class="fas fa-envelope text-xl"></i> Email Support
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-12 text-center">
+        <img src="https://www.cma-cgm.com/Images-pxp/v3-1/logo/CMACGM-h57.svg" class="h-6 mx-auto mb-6 opacity-50 grayscale">
+        <p class="text-gray-400 text-xs">© 2026 CMA CGM GROUP. All Rights Reserved. Legal Mentions | Data Privacy</p>
+    </footer>
+
+    <script>
+        function trackShipment() {
+            const code = document.getElementById('trackInput').value.trim().toUpperCase();
+            if(code === 'CMA132ACZ') {
+                showTrackingResults();
+            } else {
+                alert('Invalid Tracking Code. For demo, use: CMA132ACZ');
+            }
+        }
+
+        function showTrackingResults() {
+            const resultHTML = `
+                <div class="fixed inset-0 bg-black/80 flex items-center justify-center z-[200] p-4 overflow-auto">
+                    <div class="bg-white rounded-3xl max-w-4xl w-full mx-auto shadow-2xl overflow-hidden">
+                        <div class="bg-blue-900 p-8 text-white flex flex-col md:flex-row justify-between items-center gap-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest opacity-70">Container Number</span>
+                                <h1 class="text-4xl font-black">CMA132ACZ</h1>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs font-bold uppercase tracking-widest opacity-70">Current Status</span>
+                                <div class="flex items-center gap-2 text-xl font-bold">
+                                    <span class="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></span>
+                                    CUSTOM REVIEW
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-8 grid lg:grid-cols-3 gap-8">
+                            <div>
+                                <h3 class="text-blue-900 font-black text-sm uppercase tracking-tighter border-b pb-4 mb-6">Consignee Details</h3>
+                                <div class="space-y-4">
+                                    <div class="bg-gray-50 p-4 rounded border-l-4 border-blue-900">
+                                        <p class="text-xs text-gray-400 uppercase font-bold">Full Name</p>
+                                        <p class="font-bold text-lg">MISS PHAPATSHARASIRI KETVISETKUL</p>
+                                    </div>
+                                    <div class="bg-gray-50 p-4 rounded">
+                                        <p class="text-xs text-gray-400 uppercase font-bold">Delivery Address</p>
+                                        <p class="font-medium text-sm">451/298 M9HOO 9 HUIA SITHON VILLAGE, PHONTONG BUTTON, AMPHOE LOAD CLASS, KALASIN PROVINCE 46000, THAILAND</p>
+                                    </div>
+                                    <div class="bg-gray-50 p-4 rounded">
+                                        <p class="text-xs text-gray-400 uppercase font-bold">Phone Contact</p>
+                                        <p class="font-bold text-blue-900">+66829491565</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-blue-900 font-black text-sm uppercase tracking-tighter border-b pb-4 mb-6">Package Manifest</h3>
+                                <table class="w-full text-sm">
+                                    <tr class="border-b"><td class="py-3 text-gray-400">Net Weight</td><td class="py-3 font-bold text-right">20.00 KG</td></tr>
+                                    <tr class="border-b"><td class="py-3 text-gray-400">Packaging Type</td><td class="py-3 font-bold text-right">Standard Industrial Box</td></tr>
+                                    <tr class="border-b"><td class="py-3 text-gray-400">Origin Country</td><td class="py-3 font-bold text-right">Colombia (CO)</td></tr>
+                                    <tr class="border-b"><td class="py-3 text-gray-400">Final Destination</td><td class="py-3 font-bold text-right">Thailand (TH)</td></tr>
+                                    <tr class="border-b"><td class="py-3 text-gray-400">Vessel Name</td><td class="py-3 font-bold text-right">CMA CGM LIBERTY</td></tr>
+                                    <tr class="border-b"><td class="py-3 text-gray-400">Estimated Arrival</td><td class="py-3 font-bold text-right text-green-600">28 - 29 March 2026</td></tr>
+                                </table>
+                            </div>
+
+                            <div>
+                                <h3 class="text-blue-900 font-black text-sm uppercase tracking-tighter border-b pb-4 mb-6">Live Transit Map <span class="text-xs font-normal">(Colombia → Thailand)</span></h3>
+                                <div class="map-container">
+                                    <iframe src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d15911467.57551062!2d-120!3d10!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e3!4m5!1s0x8e15a14171a2b73b%3A0x1d4739504a377d01!2sBuenaventura%2C+Colombia!3m2!1d3.877!2d-77.03!4m5!1s0x304d8df3a3a5b5b5%3A0x9b5e2b5e5e5e5e5e!2sBangkok%2C+Thailand!3m2!1d13.7563!2d100.5018!5e0!3m2!1sen!2s!4v1700000000000" 
+                                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                </div>
+                                <div class="mt-4 flex justify-between text-xs font-bold text-gray-400">
+                                    <span>COLOMBIA (ORIGIN)</span>
+                                    <span>THAILAND (DESTINATION)</span>
+                                </div>
+                                <div class="w-full bg-gray-200 h-1.5 rounded-full mt-2 relative overflow-hidden">
+                                    <div class="bg-blue-900 h-full w-[68%]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-8 border-t bg-gray-50">
+                            <h3 class="font-bold text-blue-900 mb-8 uppercase text-xs tracking-widest">Tracking History</h3>
+                            <div class="space-y-8 relative before:content-[''] before:absolute before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-blue-200">
+                                <div class="relative pl-12">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-yellow-400 rounded-full border-4 border-white"></div>
+                                    <p class="font-bold">Under Custom Review</p>
+                                    <p class="text-xs text-gray-500">Bangkok Port, Thailand - Today</p>
+                                </div>
+                                <div class="relative pl-12 opacity-70">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-blue-900 rounded-full border-4 border-white"></div>
+                                    <p class="font-bold">Arrival at Destination Port</p>
+                                    <p class="text-xs text-gray-500">Bangkok Port - 2 Days ago</p>
+                                </div>
+                                <div class="relative pl-12 opacity-70">
+                                    <div class="absolute left-0 top-1 w-8 h-8 bg-blue-900 rounded-full border-4 border-white"></div>
+                                    <p class="font-bold">Dispatched from Origin</p>
+                                    <p class="text-xs text-gray-500">Buenaventura, Colombia - 21 Days ago</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 border-t text-center text-sm text-gray-500">
+                            Estimated Arrival: <strong class="text-green-600">28 - 29 March 2026</strong><br>
+                            Please contact <strong>officialcmashipping@gmail.com</strong> for Custom Review questions.
+                        </div>
+
+                        <div class="p-6 bg-white border-t flex justify-end">
+                            <button onclick="this.closest('.fixed').remove()" class="bg-gray-800 text-white px-8 py-3 rounded-2xl font-bold">Close Tracking</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', resultHTML);
+        }
+
+        // Smooth scrolling for all nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
